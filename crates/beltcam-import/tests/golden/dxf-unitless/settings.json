@@ -1,0 +1,10 @@
+{
+  "page": "CNC.html",
+  "fixture": "import/unitless.dxf",
+  "kind": "dxf",
+  "controls": {},
+  "after_load": {
+    "insunits": 0
+  },
+  "call": "GordixDXF.parse(text)"
+}

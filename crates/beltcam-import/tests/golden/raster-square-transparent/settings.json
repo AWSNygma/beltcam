@@ -1,0 +1,19 @@
+{
+  "page": "draw.html",
+  "fixture": "draw/square-transparent.png",
+  "kind": "raster",
+  "controls": {
+    "#threshold-slider": 128,
+    "#noise-slider": 10,
+    "#smooth-iterations": 3,
+    "#segment-length": 1,
+    "#target-width": 100
+  },
+  "after_load": {
+    "#coord-range": "Size: 50.0 x 25.0 mm\nContours: 1\nFill Lines: 0",
+    "image": {
+      "width": 200,
+      "height": 100
+    }
+  }
+}

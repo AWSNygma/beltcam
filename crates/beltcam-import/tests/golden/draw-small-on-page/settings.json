@@ -1,0 +1,10 @@
+{
+  "page": "draw.html",
+  "fixture": "draw/small-on-page.svg",
+  "kind": "draw",
+  "controls": {},
+  "after_load": {
+    "#target-width": "100.0",
+    "#coord-range": "Size: 100.0 x 66.7 mm\nContours: 1\nFill Lines: 0"
+  }
+}

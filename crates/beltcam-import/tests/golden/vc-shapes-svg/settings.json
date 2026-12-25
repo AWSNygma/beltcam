@@ -1,0 +1,11 @@
+{
+  "page": "vc.html",
+  "fixture": "vc/shapes.svg",
+  "kind": "vc",
+  "controls": {
+    "#smooth-range": 0.01
+  },
+  "after_load": {
+    "#target-width": "295.27"
+  }
+}

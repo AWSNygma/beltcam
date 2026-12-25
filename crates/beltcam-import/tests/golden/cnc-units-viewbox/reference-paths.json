@@ -1,0 +1,3 @@
+{"source":"CNC.html parts[].rawPath","frame":"mm scaled to Total Width, centred, Y up, closed by repeating the first point","paths":[
+{"layer":"Default","points":[[-12.7,6.35],[12.7,6.35],[12.7,-6.35],[-12.7,-6.35],[-12.7,6.35]]}
+]}

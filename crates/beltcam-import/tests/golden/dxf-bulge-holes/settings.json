@@ -1,0 +1,10 @@
+{
+  "page": "CNC.html",
+  "fixture": "cnc/shapes.dxf",
+  "kind": "dxf",
+  "controls": {},
+  "after_load": {
+    "insunits": 4
+  },
+  "call": "GordixDXF.parse(text)"
+}

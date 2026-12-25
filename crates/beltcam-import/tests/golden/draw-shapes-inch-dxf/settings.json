@@ -1,0 +1,10 @@
+{
+  "page": "draw.html",
+  "fixture": "draw/shapes-inch.dxf",
+  "kind": "draw",
+  "controls": {},
+  "after_load": {
+    "#target-width": "3.9",
+    "#coord-range": "Size: 3.9 x 1.9 mm\nContours: 9\nFill Lines: 0"
+  }
+}

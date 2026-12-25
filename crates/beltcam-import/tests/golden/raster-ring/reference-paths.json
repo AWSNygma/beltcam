@@ -1,0 +1,4 @@
+{"source":"draw.html finalContours","frame":"canvas pixels, Y down, image spans 0..width","image":{"width":200,"height":200},"paths":[
+{"closed":true,"points":[[39.998,39.998],[160.002,39.998],[160.002,160.002],[39.998,160.002]]},
+{"closed":true,"points":[[80.002,80.002],[80.002,119.998],[119.998,119.998],[119.998,80.002]]}
+]}

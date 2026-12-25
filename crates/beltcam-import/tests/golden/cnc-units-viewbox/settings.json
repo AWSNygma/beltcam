@@ -1,0 +1,12 @@
+{
+  "page": "CNC.html",
+  "fixture": "cnc/units-viewbox.svg",
+  "kind": "cnc",
+  "controls": {
+    "#smooth-range": 0.01,
+    "#target-width": "100"
+  },
+  "after_load": {
+    "#target-width": "25.40"
+  }
+}

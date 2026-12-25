@@ -1,0 +1,10 @@
+{
+  "page": "draw.html",
+  "fixture": "import/features.svg",
+  "kind": "draw",
+  "controls": {},
+  "after_load": {
+    "#target-width": "120.0",
+    "#coord-range": "Size: 120.0 x 76.4 mm\nContours: 12\nFill Lines: 0"
+  }
+}
