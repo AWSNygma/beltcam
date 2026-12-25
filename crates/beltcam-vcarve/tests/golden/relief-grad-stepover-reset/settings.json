@@ -1,0 +1,52 @@
+{
+ "case": "relief-grad-stepover-reset",
+ "note": "1 mm tool: stepover 1.8 > 0.9 is reset to 0.3",
+ "file": "gradient.png",
+ "mode": "relief",
+ "set": {
+  "tool": null,
+  "layer": null,
+  "fields": {
+   "mill-d": 1,
+   "resolution": 1
+  },
+  "resizeW": null,
+  "targetWidth": 40
+ },
+ "page": {
+  "modal": null,
+  "estTime": "00:03:05",
+  "depthHint": "(Max: 0.5 mm)",
+  "stepoverHint": "(0.10 ~ 0.90 mm)",
+  "jobConfig": {
+   "type": "vcarve",
+   "f": 1000,
+   "d": 1,
+   "depth": 0.5,
+   "overlap": 0.3,
+   "resolution": 1,
+   "vbitAngle": 90,
+   "toolType": "vbit",
+   "pathAngle": 0,
+   "carveLayer": "even"
+  },
+  "smoothness": 0.1,
+  "threshold": 128,
+  "targetWidth": 40,
+  "resizeW": 40,
+  "parts": [
+   {
+    "id": 1,
+    "n": 5,
+    "method": "relief25d",
+    "toolpaths": 68
+   }
+  ]
+ },
+ "groupScale": 1,
+ "captured": {
+  "by": "tools/golden/vcarve.js",
+  "page": "vc.html",
+  "chrome": "159.0.8154.113"
+ }
+}

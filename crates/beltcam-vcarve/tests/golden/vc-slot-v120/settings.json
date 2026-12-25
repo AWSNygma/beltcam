@@ -1,0 +1,57 @@
+{
+ "case": "vc-slot-v120",
+ "note": "depth 3 is clamped to the bit max 1.73",
+ "file": "slot.svg",
+ "mode": "vcarve",
+ "set": {
+  "tool": null,
+  "layer": null,
+  "fields": {
+   "vbit-angle": 120
+  },
+  "resizeW": null,
+  "targetWidth": 100
+ },
+ "page": {
+  "modal": null,
+  "estTime": "00:00:06",
+  "depthHint": "(Max: 1.7 mm)",
+  "stepoverHint": "(0.10 ~ 5.40 mm)",
+  "jobConfig": {
+   "type": "vcarve",
+   "f": 1000,
+   "d": 6,
+   "depth": 1.73,
+   "overlap": 1.8,
+   "resolution": 0.2,
+   "vbitAngle": 120,
+   "toolType": "vbit",
+   "pathAngle": 0,
+   "carveLayer": "even"
+  },
+  "smoothness": 0.1,
+  "threshold": 128,
+  "targetWidth": 100,
+  "resizeW": 100,
+  "parts": [
+   {
+    "id": 1,
+    "n": 5,
+    "method": "vcarve",
+    "toolpaths": 3
+   },
+   {
+    "id": 2,
+    "n": 5,
+    "method": "vcarve",
+    "toolpaths": 0
+   }
+  ]
+ },
+ "groupScale": 1,
+ "captured": {
+  "by": "tools/golden/vcarve.js",
+  "page": "vc.html",
+  "chrome": "159.0.8154.113"
+ }
+}

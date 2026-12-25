@@ -1,0 +1,57 @@
+{
+ "case": "vc-ring-odd-ball6",
+ "note": "",
+ "file": "ring.png",
+ "mode": "vcarve",
+ "set": {
+  "tool": "ballnose",
+  "layer": "odd",
+  "fields": {
+   "mill-depth": 3
+  },
+  "resizeW": null,
+  "targetWidth": 100
+ },
+ "page": {
+  "modal": null,
+  "estTime": "00:00:16",
+  "depthHint": "",
+  "stepoverHint": "(0.10 ~ 5.40 mm)",
+  "jobConfig": {
+   "type": "vcarve",
+   "f": 1000,
+   "d": 6,
+   "depth": 3,
+   "overlap": 1.8,
+   "resolution": 0.2,
+   "vbitAngle": 90,
+   "toolType": "ballnose",
+   "pathAngle": 0,
+   "carveLayer": "odd"
+  },
+  "smoothness": 0.1,
+  "threshold": 128,
+  "targetWidth": 100,
+  "resizeW": 79.39,
+  "parts": [
+   {
+    "id": 1,
+    "n": 69,
+    "method": "vcarve",
+    "toolpaths": 2
+   },
+   {
+    "id": 2,
+    "n": 54,
+    "method": "vcarve",
+    "toolpaths": 0
+   }
+  ]
+ },
+ "groupScale": 0.9999921275339501,
+ "captured": {
+  "by": "tools/golden/vcarve.js",
+  "page": "vc.html",
+  "chrome": "159.0.8154.113"
+ }
+}

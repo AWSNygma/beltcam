@@ -1,5 +1,6 @@
 [package]
 name = "beltcam-vcarve"
+description = "V-carve (medial axis), line V-carve and grayscale relief toolpaths for the GORDIX"
 version.workspace = true
 edition.workspace = true
 rust-version.workspace = true
@@ -8,3 +9,12 @@ repository.workspace = true
 
 [dependencies]
 beltcam-core.workspace = true
+spade.workspace = true
+rstar.workspace = true
+image.workspace = true
+serde.workspace = true
+thiserror.workspace = true
+
+[dev-dependencies]
+serde_json.workspace = true
+proptest.workspace = true

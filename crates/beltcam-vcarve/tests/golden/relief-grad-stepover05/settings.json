@@ -1,0 +1,52 @@
+{
+ "case": "relief-grad-stepover05",
+ "note": "",
+ "file": "gradient.png",
+ "mode": "relief",
+ "set": {
+  "tool": null,
+  "layer": null,
+  "fields": {
+   "path-overlap": 0.5,
+   "resolution": 0.5
+  },
+  "resizeW": null,
+  "targetWidth": 40
+ },
+ "page": {
+  "modal": null,
+  "estTime": "00:02:05",
+  "depthHint": "(Max: 3.0 mm)",
+  "stepoverHint": "(0.10 ~ 5.40 mm)",
+  "jobConfig": {
+   "type": "vcarve",
+   "f": 1000,
+   "d": 6,
+   "depth": 3,
+   "overlap": 0.5,
+   "resolution": 0.5,
+   "vbitAngle": 90,
+   "toolType": "vbit",
+   "pathAngle": 0,
+   "carveLayer": "even"
+  },
+  "smoothness": 0.1,
+  "threshold": 128,
+  "targetWidth": 40,
+  "resizeW": 40,
+  "parts": [
+   {
+    "id": 1,
+    "n": 5,
+    "method": "relief25d",
+    "toolpaths": 41
+   }
+  ]
+ },
+ "groupScale": 1,
+ "captured": {
+  "by": "tools/golden/vcarve.js",
+  "page": "vc.html",
+  "chrome": "159.0.8154.113"
+ }
+}

@@ -1,0 +1,115 @@
+{
+ "case": "vc-shapes",
+ "note": "auto width 295.27; only the nested 5.3 mm square is carved",
+ "file": "shapes.svg",
+ "mode": "vcarve",
+ "set": {
+  "tool": null,
+  "layer": null,
+  "fields": {},
+  "resizeW": null,
+  "targetWidth": null
+ },
+ "page": {
+  "modal": null,
+  "estTime": "00:00:04",
+  "depthHint": "(Max: 3.0 mm)",
+  "stepoverHint": "(0.10 ~ 5.40 mm)",
+  "jobConfig": {
+   "type": "vcarve",
+   "f": 1000,
+   "d": 6,
+   "depth": 3,
+   "overlap": 1.8,
+   "resolution": 0.2,
+   "vbitAngle": 90,
+   "toolType": "vbit",
+   "pathAngle": 0,
+   "carveLayer": "even"
+  },
+  "smoothness": 0.1,
+  "threshold": 128,
+  "targetWidth": 295.27,
+  "resizeW": 295.27,
+  "parts": [
+   {
+    "id": 1,
+    "n": 34,
+    "method": "vcarve",
+    "toolpaths": 2
+   },
+   {
+    "id": 2,
+    "n": 4,
+    "method": "vcarve",
+    "toolpaths": 0
+   },
+   {
+    "id": 3,
+    "n": 5,
+    "method": "vcarve",
+    "toolpaths": 0
+   },
+   {
+    "id": 4,
+    "n": 5,
+    "method": "vcarve",
+    "toolpaths": 0
+   },
+   {
+    "id": 5,
+    "n": 5,
+    "method": "vcarve",
+    "toolpaths": 0
+   },
+   {
+    "id": 6,
+    "n": 25,
+    "method": "vcarve",
+    "toolpaths": 0
+   },
+   {
+    "id": 7,
+    "n": 19,
+    "method": "vcarve",
+    "toolpaths": 0
+   },
+   {
+    "id": 8,
+    "n": 33,
+    "method": "vcarve",
+    "toolpaths": 0
+   },
+   {
+    "id": 9,
+    "n": 4,
+    "method": "vcarve",
+    "toolpaths": 0
+   },
+   {
+    "id": 10,
+    "n": 5,
+    "method": "vcarve",
+    "toolpaths": 0
+   },
+   {
+    "id": 11,
+    "n": 5,
+    "method": "vcarve",
+    "toolpaths": 0
+   },
+   {
+    "id": 12,
+    "n": 2,
+    "method": "vcarve",
+    "toolpaths": 0
+   }
+  ]
+ },
+ "groupScale": 1,
+ "captured": {
+  "by": "tools/golden/vcarve.js",
+  "page": "vc.html",
+  "chrome": "159.0.8154.113"
+ }
+}
