@@ -1,0 +1,7 @@
+{
+  "name": "beltcam-golden",
+  "private": true,
+  "description": "Captures reference output from the original GORDIX Studio pages for beltcam parity tests",
+  "scripts": {},
+  "devDependencies": { "playwright": "1.66.1" }
+}

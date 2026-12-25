@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1200" height="300">
+  <defs>
+    <rect id="tile" width="48" height="48"/>
+  </defs>
+  <rect x="0" y="0" width="96" height="48"/>
+  <circle cx="200" cy="48" r="48"/>
+  <ellipse cx="350" cy="48" rx="48" ry="24"/>
+  <line x1="420" y1="0" x2="516" y2="0"/>
+  <polyline points="540,0 588,48 636,0"/>
+  <polygon points="660,0 756,0 708,96"/>
+  <path d="M 780 0 h 96 v 48 H 780 Z M 800 10 l 20 0 l 0 20 l -20 0 z"/>
+  <path d="M 900 48 C 900 0, 996 0, 996 48 Q 948 96 900 48 Z"/>
+  <path d="M 1020 48 A 48 48 0 0 1 1116 48 Z"/>
+  <g transform="translate(0,150) scale(2)">
+    <rect x="0" y="0" width="48" height="24"/>
+  </g>
+  <use xlink:href="#tile" x="200" y="150"/>
+</svg>

@@ -1,0 +1,59 @@
+[workspace]
+resolver = "3"
+members = ["crates/*"]
+default-members = [
+    "crates/beltcam-core",
+    "crates/beltcam-import",
+    "crates/beltcam-cut",
+    "crates/beltcam-draw",
+    "crates/beltcam-vcarve",
+    "crates/beltcam-gcode",
+    "crates/beltcam-cli",
+    "crates/beltcam-app",
+]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.85"
+license = "MIT"
+repository = "https://github.com/AWSNygma/beltcam"
+authors = ["beltcam contributors"]
+
+[workspace.dependencies]
+beltcam-core = { path = "crates/beltcam-core" }
+beltcam-import = { path = "crates/beltcam-import" }
+beltcam-cut = { path = "crates/beltcam-cut" }
+beltcam-draw = { path = "crates/beltcam-draw" }
+beltcam-vcarve = { path = "crates/beltcam-vcarve" }
+beltcam-gcode = { path = "crates/beltcam-gcode" }
+
+# geometry
+clipper2-rust = "2.0.4"
+kurbo = "0.13.2"
+spade = "2.15.1"
+rstar = "0.14.0"
+# file formats
+usvg = { version = "0.51.0", default-features = false }
+image = { version = "0.25.10", default-features = false, features = ["png", "jpeg", "webp", "bmp", "gif"] }
+imageproc = { version = "0.27.0", default-features = false }
+# general
+serde = { version = "1.0.230", features = ["derive"] }
+serde_json = "1.0.157"
+thiserror = "2.0.24"
+clap = { version = "4.6.10", features = ["derive"] }
+# ui
+eframe = { version = "0.38.1", default-features = false, features = ["default_fonts", "glow", "persistence"] }
+egui = "0.38.1"
+rfd = "0.18.0"
+# tests
+approx = "0.7.2"
+proptest = "1.12.0"
+insta = "1.49.0"
+
+[profile.release]
+opt-level = 3
+lto = "thin"
+
+[profile.dev.package."*"]
+opt-level = 2

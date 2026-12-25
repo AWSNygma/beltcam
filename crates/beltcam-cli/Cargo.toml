@@ -1,0 +1,15 @@
+[package]
+name = "beltcam-cli"
+description = "Command-line beltcam: convert DXF/SVG/images to GORDIX G-code, adjust and check G-code"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+
+[[bin]]
+name = "beltcam"
+path = "src/main.rs"
+
+[dependencies]
+beltcam-core.workspace = true
