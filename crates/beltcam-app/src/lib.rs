@@ -3,7 +3,8 @@
 pub mod app;
 mod fonts;
 pub mod i18n;
-mod io;
+pub mod io;
+pub mod job;
 pub mod pages;
 #[allow(dead_code)]
 pub mod preview;

@@ -19,6 +19,7 @@
 #![warn(missing_docs)]
 
 pub mod adjust;
+mod analyze;
 mod arc;
 pub mod estimate;
 pub mod fmt;
@@ -33,6 +34,7 @@ pub use adjust::{
     AdjustError, AdjustOptions, AdjustSummary, Adjusted, Bounds3, DepthAdjust, Detected, FeedAdjust, TabOptions,
     adjust, adjust_report, detect,
 };
+pub use analyze::{Analysis, analyze};
 pub use estimate::{
     Estimate, EstimateOptions, KindTime, MoveClass, TimeBreakdown, estimate, estimate_parsed, estimate_with,
 };

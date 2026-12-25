@@ -95,6 +95,7 @@ const TEXT: Table = &[
 /// All tables searched by [`t`].
 const TABLES: &[Table] = &[
     TEXT,
+    crate::job::TEXT,
     crate::pages::cut::TEXT,
     crate::pages::draw::TEXT,
     crate::pages::vcarve::TEXT,

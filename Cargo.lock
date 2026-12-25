@@ -446,6 +446,11 @@ name = "beltcam-app"
 version = "0.1.0"
 dependencies = [
  "beltcam-core",
+ "beltcam-cut",
+ "beltcam-draw",
+ "beltcam-gcode",
+ "beltcam-import",
+ "beltcam-vcarve",
  "console_error_panic_hook",
  "eframe",
  "egui",
