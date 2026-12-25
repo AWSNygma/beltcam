@@ -1,0 +1,13 @@
+{
+  "file": "shapes.dxf",
+  "total_width": 100,
+  "steps": [
+    {
+      "select": "all",
+      "job": {
+        "type": "laser",
+        "f": 800
+      }
+    }
+  ]
+}

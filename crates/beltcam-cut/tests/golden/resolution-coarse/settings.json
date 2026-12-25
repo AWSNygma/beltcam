@@ -1,0 +1,17 @@
+{
+  "file": "shapes.dxf",
+  "total_width": 100,
+  "steps": [
+    {
+      "select": [
+        1
+      ],
+      "job": {
+        "type": "inner",
+        "res": 5,
+        "depth": 1,
+        "step": 1
+      }
+    }
+  ]
+}

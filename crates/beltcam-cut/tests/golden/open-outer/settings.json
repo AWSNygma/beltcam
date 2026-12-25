@@ -1,0 +1,15 @@
+{
+  "file": "cut-open.dxf",
+  "total_width": 60,
+  "steps": [
+    {
+      "select": "all",
+      "job": {
+        "type": "outer",
+        "d": 3.175,
+        "depth": 1,
+        "step": 1
+      }
+    }
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "file": "rect.dxf",
+  "total_width": 50,
+  "steps": [
+    {
+      "select": "all",
+      "job": {
+        "type": "outer",
+        "depth": 3,
+        "step": 1,
+        "tabs": {
+          "w": 5,
+          "h": 1.5
+        }
+      }
+    }
+  ]
+}

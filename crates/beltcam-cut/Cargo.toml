@@ -1,5 +1,6 @@
 [package]
 name = "beltcam-cut"
+description = "Cut Converter for beltcam: part tree, laser / outside / inside / pocket toolpaths, tabs and G-code"
 version.workspace = true
 edition.workspace = true
 rust-version.workspace = true
@@ -8,3 +9,10 @@ repository.workspace = true
 
 [dependencies]
 beltcam-core.workspace = true
+clipper2-rust.workspace = true
+serde.workspace = true
+thiserror.workspace = true
+
+[dev-dependencies]
+serde_json.workspace = true
+proptest.workspace = true

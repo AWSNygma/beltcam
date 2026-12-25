@@ -1,0 +1,1 @@
+{"est_time":"00:00:21","tab_warnings":[],"parts":[{"id":1,"layer":"Outline","closed_in_file":true,"nesting_depth":0,"method":"laser","config":{"type":"laser","f":1000,"d":6.35,"depth":3,"step":1,"overlap":0.5,"resolution":0.1,"useTab":false,"tabW":5,"tabH":3},"points":[[-50,-25],[50,-25],[50,25],[-50,25],[-50,-25]]}]}

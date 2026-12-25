@@ -1,0 +1,16 @@
+{
+  "file": "pocket.dxf",
+  "total_width": 40,
+  "steps": [
+    {
+      "select": "all",
+      "job": {
+        "type": "pocket",
+        "d": 6,
+        "depth": 1,
+        "step": 1,
+        "overlap": 0.25
+      }
+    }
+  ]
+}

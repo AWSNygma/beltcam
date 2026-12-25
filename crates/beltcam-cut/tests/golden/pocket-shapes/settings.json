@@ -1,0 +1,15 @@
+{
+  "file": "shapes.dxf",
+  "total_width": 100,
+  "steps": [
+    {
+      "select": "all",
+      "job": {
+        "type": "pocket",
+        "d": 6.35,
+        "depth": 1,
+        "step": 1
+      }
+    }
+  ]
+}

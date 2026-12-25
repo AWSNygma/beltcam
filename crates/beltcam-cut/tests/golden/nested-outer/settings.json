@@ -1,0 +1,15 @@
+{
+  "file": "cut-nested.dxf",
+  "total_width": 150,
+  "steps": [
+    {
+      "select": "all",
+      "job": {
+        "type": "outer",
+        "d": 3.175,
+        "depth": 2,
+        "step": 1
+      }
+    }
+  ]
+}

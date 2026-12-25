@@ -1,0 +1,37 @@
+{
+  "file": "cut-small-holes.dxf",
+  "total_width": 60,
+  "steps": [
+    {
+      "select": [
+        1,
+        2
+      ],
+      "job": {
+        "type": "inner",
+        "d": 3.175,
+        "depth": 3,
+        "step": 1,
+        "tabs": {
+          "w": 5,
+          "h": 2
+        }
+      }
+    },
+    {
+      "select": [
+        0
+      ],
+      "job": {
+        "type": "outer",
+        "d": 3.175,
+        "depth": 3,
+        "step": 1,
+        "tabs": {
+          "w": 5,
+          "h": 2
+        }
+      }
+    }
+  ]
+}

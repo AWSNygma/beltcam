@@ -1,0 +1,15 @@
+{
+  "file": "island-cw.dxf",
+  "total_width": 60,
+  "steps": [
+    {
+      "select": "all",
+      "job": {
+        "type": "pocket",
+        "d": 6,
+        "depth": 1,
+        "step": 1
+      }
+    }
+  ]
+}

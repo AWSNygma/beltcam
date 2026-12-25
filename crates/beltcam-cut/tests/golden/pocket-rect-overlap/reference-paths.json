@@ -1,0 +1,1 @@
+{"est_time":"00:00:19","tab_warnings":[],"parts":[{"id":1,"layer":"0","closed_in_file":true,"nesting_depth":0,"method":"pocket","config":{"type":"pocket","f":1000,"d":6,"depth":1,"step":1,"overlap":0.25,"resolution":0.1,"useTab":false,"tabW":5,"tabH":3},"points":[[-20,-15],[20,-15],[20,15],[-20,15],[-20,-15]]}]}

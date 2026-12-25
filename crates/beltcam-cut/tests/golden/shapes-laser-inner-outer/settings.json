@@ -1,0 +1,30 @@
+{
+  "file": "shapes.dxf",
+  "total_width": 100,
+  "steps": [
+    {
+      "select": [
+        0
+      ],
+      "job": {
+        "type": "outer"
+      }
+    },
+    {
+      "select": [
+        1
+      ],
+      "job": {
+        "type": "inner"
+      }
+    },
+    {
+      "select": [
+        2
+      ],
+      "job": {
+        "type": "laser"
+      }
+    }
+  ]
+}

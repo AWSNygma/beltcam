@@ -1,0 +1,43 @@
+{
+  "file": "shapes.dxf",
+  "total_width": 100,
+  "steps": [
+    {
+      "select": [
+        0
+      ],
+      "job": {
+        "type": "outer",
+        "f": 1500,
+        "d": 3.175,
+        "depth": 4,
+        "step": 2
+      }
+    },
+    {
+      "select": [
+        1
+      ],
+      "job": {
+        "type": "inner",
+        "f": 800,
+        "d": 6.35,
+        "depth": 3,
+        "step": 1.5
+      }
+    },
+    {
+      "select": [
+        2
+      ],
+      "job": {
+        "type": "pocket",
+        "f": 600,
+        "d": 3,
+        "depth": 1,
+        "step": 1,
+        "overlap": 0.4
+      }
+    }
+  ]
+}
