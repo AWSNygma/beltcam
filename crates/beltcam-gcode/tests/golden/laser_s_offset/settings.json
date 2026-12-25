@@ -1,0 +1,21 @@
+{
+  "file": "laser_s.gcode",
+  "autoCenter": false,
+  "scaleInput": "1",
+  "offsetX": "5",
+  "offsetY": "0",
+  "rotationInput": "0",
+  "resInput": "0.1",
+  "thickEnable": false,
+  "origThickInput": "0",
+  "targetThickInput": "0",
+  "targetLayersInput": "12",
+  "feedrateEnable": false,
+  "targetFeedrateInput": "1500",
+  "targetZFeedrateInput": "400",
+  "retractEnable": false,
+  "retractHeightInput": "3.0",
+  "tabEnable": false,
+  "tabWidthInput": "5",
+  "tabHeightInput": "3"
+}

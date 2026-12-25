@@ -1,0 +1,35 @@
+; two 20 mm squares, each cut in two passes with a retract between the passes
+G21
+G90
+G0 Z5
+; part 1
+G0 X10 Y10
+G1 Z-2 F300
+G1 X30 Y10 F1000
+G1 X30 Y30
+G1 X10 Y30
+G1 X10 Y10
+G0 Z5
+G1 Z-4 F300
+G1 X30 Y10 F1000
+G1 X30 Y30
+G1 X10 Y30
+G1 X10 Y10
+G0 Z5
+; part 2
+G0 X50 Y10
+G1 Z-2 F300
+G1 X70 Y10 F1000
+(halfway round part 2)
+G1 X70 Y30
+G1 X50 Y30
+G1 X50 Y10
+G0 Z5
+G1 Z-4 F300
+G1 X70 Y10 F1000
+G1 X70 Y30
+G1 X50 Y30
+G1 X50 Y10
+G0 Z5
+G0 X0 Y0
+M30

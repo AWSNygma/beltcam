@@ -1,0 +1,19 @@
+; the 50x50 test square written with G91 relative moves (same path as square.gcode)
+G21
+G90
+G0 X0 Y0 Z3
+G0 X0 Y0
+G0 X10 Y10 F2000
+G1 Z-6.5 F300
+G1 X50 Y10 F1000
+G1 X50 Y50
+G1 X-50 Y50
+G1 X-50 Y-50
+G1 Z-1.5 F300
+G1 X50 Y-50 F1000
+G1 X50 Y50
+G1 X-50 Y50
+G1 X-50 Y-50
+G0 Z3
+G0 X0 Y0
+M30

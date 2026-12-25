@@ -1,0 +1,22 @@
+{
+  "detectedOnLoad": {
+    "origThick": "1.0000",
+    "targetThick": "1.0000",
+    "layers": "1",
+    "xyFeed": "600",
+    "zFeed": "250"
+  },
+  "time": "0 min 7 sec",
+  "bounds": {
+    "minX": -10,
+    "maxX": 10,
+    "minY": 0,
+    "maxY": 10,
+    "minZ": -1,
+    "maxZ": 3
+  },
+  "metricAlert": false,
+  "tabWarnings": [],
+  "downloadName": "arc_r_re.gcode",
+  "confirmDialog": null
+}

@@ -1,0 +1,10 @@
+(full circle r=20 centred at X30 Y30, one pass at Z-2)
+G21
+G90
+G0 X0 Y0 Z3
+G0 X-60 Y100 F2000
+G1 Z-2 F200
+G2 X-60 Y100 I0 J-40 F800
+G0 Z3
+G0 X0 Y0
+M2

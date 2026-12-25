@@ -1,0 +1,24 @@
+{
+  "detectedOnLoad": {
+    "origThick": "6.0000",
+    "targetThick": "6.0000",
+    "layers": "2",
+    "xyFeed": "1500",
+    "zFeed": "300"
+  },
+  "time": "1 min 16 sec",
+  "bounds": {
+    "minX": 0,
+    "maxX": 310,
+    "minY": 0,
+    "maxY": 110,
+    "minZ": -6,
+    "maxZ": 3
+  },
+  "metricAlert": false,
+  "tabWarnings": [
+    "Contour #1 (X10.0 Y10.0): tab height 6 mm >= cutting depth 6.0 mm, tab reaches the material surface (not cut through at all)"
+  ],
+  "downloadName": "rect_300x100_re.gcode",
+  "confirmDialog": "Tab warnings:\n\n• Contour #1 (X10.0 Y10.0): tab height 6 mm >= cutting depth 6.0 mm, tab reaches the material surface (not cut through at all)\n\nDownload anyway?"
+}

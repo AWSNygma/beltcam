@@ -1,0 +1,22 @@
+{
+  "detectedOnLoad": {
+    "origThick": "6.0000",
+    "targetThick": "6.0000",
+    "layers": "2",
+    "xyFeed": "1500",
+    "zFeed": "300"
+  },
+  "time": "4 min 41 sec",
+  "bounds": {
+    "minX": -164.6105,
+    "maxX": 367.7452,
+    "minY": 0,
+    "maxY": 765.7931,
+    "minZ": -9,
+    "maxZ": 2
+  },
+  "metricAlert": false,
+  "tabWarnings": [],
+  "downloadName": "rect_300x100_re.gcode",
+  "confirmDialog": null
+}

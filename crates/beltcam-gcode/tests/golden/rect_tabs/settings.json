@@ -1,0 +1,21 @@
+{
+  "file": "rect_300x100.gcode",
+  "autoCenter": false,
+  "scaleInput": "1",
+  "offsetX": "0",
+  "offsetY": "0",
+  "rotationInput": "0",
+  "resInput": "0.1",
+  "thickEnable": false,
+  "origThickInput": "6.0000",
+  "targetThickInput": "6.0000",
+  "targetLayersInput": "2",
+  "feedrateEnable": false,
+  "targetFeedrateInput": "1500",
+  "targetZFeedrateInput": "300",
+  "retractEnable": false,
+  "retractHeightInput": "3.0",
+  "tabEnable": true,
+  "tabWidthInput": "5",
+  "tabHeightInput": "3"
+}

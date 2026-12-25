@@ -1,0 +1,22 @@
+{
+  "detectedOnLoad": {
+    "origThick": "3.1750",
+    "targetThick": "3.1750",
+    "layers": "1",
+    "xyFeed": "1016",
+    "zFeed": "254"
+  },
+  "time": "0 min 15 sec",
+  "bounds": {
+    "minX": 0,
+    "maxX": 63.5,
+    "minY": 0,
+    "maxY": 63.5,
+    "minZ": -3.175,
+    "maxZ": 3
+  },
+  "metricAlert": true,
+  "tabWarnings": [],
+  "downloadName": "inch_re.gcode",
+  "confirmDialog": null
+}

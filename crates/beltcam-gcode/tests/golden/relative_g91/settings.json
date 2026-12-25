@@ -1,0 +1,21 @@
+{
+  "file": "relative_g91.gcode",
+  "autoCenter": false,
+  "scaleInput": "1",
+  "offsetX": "0",
+  "offsetY": "0",
+  "rotationInput": "0",
+  "resInput": "0.1",
+  "thickEnable": false,
+  "origThickInput": "6.5000",
+  "targetThickInput": "6.5000",
+  "targetLayersInput": "1",
+  "feedrateEnable": false,
+  "targetFeedrateInput": "1000",
+  "targetZFeedrateInput": "300",
+  "retractEnable": false,
+  "retractHeightInput": "3.0",
+  "tabEnable": false,
+  "tabWidthInput": "5",
+  "tabHeightInput": "3"
+}

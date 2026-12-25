@@ -1,0 +1,22 @@
+{
+  "detectedOnLoad": {
+    "origThick": "3.0000",
+    "targetThick": "3.0000",
+    "layers": "2",
+    "xyFeed": "1000",
+    "zFeed": "300"
+  },
+  "time": "0 min 20 sec",
+  "bounds": {
+    "minX": 0,
+    "maxX": 60,
+    "minY": 0,
+    "maxY": 60,
+    "minZ": -3,
+    "maxZ": 3
+  },
+  "metricAlert": false,
+  "tabWarnings": [],
+  "downloadName": "square_re.gcode",
+  "confirmDialog": null
+}

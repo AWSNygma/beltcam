@@ -1,0 +1,22 @@
+{
+  "detectedOnLoad": {
+    "origThick": "1.0000",
+    "targetThick": "1.0000",
+    "layers": "1",
+    "xyFeed": "900",
+    "zFeed": "300"
+  },
+  "time": "0 min 3 sec",
+  "bounds": {
+    "minX": 0,
+    "maxX": 20,
+    "minY": 0,
+    "maxY": 10,
+    "minZ": -1,
+    "maxZ": 3
+  },
+  "metricAlert": false,
+  "tabWarnings": [],
+  "downloadName": "fine_steps_re.gcode",
+  "confirmDialog": null
+}

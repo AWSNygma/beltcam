@@ -1,0 +1,21 @@
+{
+  "file": "square.gcode",
+  "autoCenter": true,
+  "scaleInput": "1",
+  "offsetX": "-35.00",
+  "offsetY": "-35.00",
+  "rotationInput": "90",
+  "resInput": "0.1",
+  "thickEnable": false,
+  "origThickInput": "3.0000",
+  "targetThickInput": "3.0000",
+  "targetLayersInput": "2",
+  "feedrateEnable": false,
+  "targetFeedrateInput": "1000",
+  "targetZFeedrateInput": "300",
+  "retractEnable": false,
+  "retractHeightInput": "3.0",
+  "tabEnable": false,
+  "tabWidthInput": "5",
+  "tabHeightInput": "3"
+}

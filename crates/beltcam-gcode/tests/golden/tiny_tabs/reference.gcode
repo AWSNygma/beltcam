@@ -1,0 +1,12 @@
+; 1 x 1 mm square, too short for any tab
+G21
+G90
+G0 X0 Y0 Z3
+G0 X20 Y20 F2000
+G1 Z-4 F300
+G1 X21 Y20 F800
+G1 X21 Y21
+G1 X20 Y21
+G1 X20 Y20
+G0 Z3
+M30

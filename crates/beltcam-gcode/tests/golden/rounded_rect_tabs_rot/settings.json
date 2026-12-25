@@ -1,0 +1,21 @@
+{
+  "file": "rounded_rect.gcode",
+  "autoCenter": false,
+  "scaleInput": "0.8",
+  "offsetX": "10",
+  "offsetY": "10",
+  "rotationInput": "45",
+  "resInput": "0.1",
+  "thickEnable": false,
+  "origThickInput": "6.0000",
+  "targetThickInput": "6.0000",
+  "targetLayersInput": "2",
+  "feedrateEnable": false,
+  "targetFeedrateInput": "1200",
+  "targetZFeedrateInput": "300",
+  "retractEnable": false,
+  "retractHeightInput": "3.0",
+  "tabEnable": true,
+  "tabWidthInput": "5",
+  "tabHeightInput": "3"
+}

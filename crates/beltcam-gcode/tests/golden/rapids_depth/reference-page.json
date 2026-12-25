@@ -1,0 +1,22 @@
+{
+  "detectedOnLoad": {
+    "origThick": "0",
+    "targetThick": "0",
+    "layers": "12",
+    "xyFeed": "1200",
+    "zFeed": "400"
+  },
+  "time": "0 min 6 sec",
+  "bounds": {
+    "minX": 0,
+    "maxX": 40,
+    "minY": 0,
+    "maxY": 20,
+    "minZ": 0,
+    "maxZ": 3
+  },
+  "metricAlert": false,
+  "tabWarnings": [],
+  "downloadName": "rapids_only_re.gcode",
+  "confirmDialog": null
+}

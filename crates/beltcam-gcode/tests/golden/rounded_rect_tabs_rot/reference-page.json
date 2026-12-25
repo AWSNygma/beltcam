@@ -1,0 +1,22 @@
+{
+  "detectedOnLoad": {
+    "origThick": "6.0000",
+    "targetThick": "6.0000",
+    "layers": "2",
+    "xyFeed": "1200",
+    "zFeed": "300"
+  },
+  "time": "0 min 19 sec",
+  "bounds": {
+    "minX": -15.6,
+    "maxX": 10,
+    "minY": 0,
+    "maxY": 59.7137,
+    "minZ": -6,
+    "maxZ": 3
+  },
+  "metricAlert": false,
+  "tabWarnings": [],
+  "downloadName": "rounded_rect_re.gcode",
+  "confirmDialog": null
+}

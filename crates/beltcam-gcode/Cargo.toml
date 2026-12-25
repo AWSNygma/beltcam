@@ -1,5 +1,6 @@
 [package]
 name = "beltcam-gcode"
+description = "G-code parser, adjuster, linter, time estimate and feeds-and-speeds tables for beltcam"
 version.workspace = true
 edition.workspace = true
 rust-version.workspace = true
@@ -8,3 +9,9 @@ repository.workspace = true
 
 [dependencies]
 beltcam-core.workspace = true
+serde.workspace = true
+thiserror.workspace = true
+
+[dev-dependencies]
+serde_json.workspace = true
+proptest.workspace = true

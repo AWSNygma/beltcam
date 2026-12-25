@@ -1,0 +1,22 @@
+{
+  "detectedOnLoad": {
+    "origThick": "6.5000",
+    "targetThick": "6.5000",
+    "layers": "1",
+    "xyFeed": "1000",
+    "zFeed": "300"
+  },
+  "time": "0 min 49 sec",
+  "bounds": {
+    "minX": -50,
+    "maxX": 50,
+    "minY": -50,
+    "maxY": 50,
+    "minZ": -6.5,
+    "maxZ": 3
+  },
+  "metricAlert": false,
+  "tabWarnings": [],
+  "downloadName": "relative_g91_re.gcode",
+  "confirmDialog": null
+}

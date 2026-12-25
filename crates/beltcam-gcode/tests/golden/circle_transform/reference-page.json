@@ -1,0 +1,22 @@
+{
+  "detectedOnLoad": {
+    "origThick": "2.0000",
+    "targetThick": "2.0000",
+    "layers": "1",
+    "xyFeed": "1200",
+    "zFeed": "200"
+  },
+  "time": "1 min 11 sec",
+  "bounds": {
+    "minX": -200,
+    "maxX": 0,
+    "minY": -200,
+    "maxY": 0,
+    "minZ": -2,
+    "maxZ": 3
+  },
+  "metricAlert": false,
+  "tabWarnings": [],
+  "downloadName": "circle_ij_re.gcode",
+  "confirmDialog": null
+}

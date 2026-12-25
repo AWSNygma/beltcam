@@ -1,0 +1,21 @@
+{
+  "file": "tiny_1mm.gcode",
+  "autoCenter": false,
+  "scaleInput": "1",
+  "offsetX": "0",
+  "offsetY": "0",
+  "rotationInput": "0",
+  "resInput": "0.1",
+  "thickEnable": false,
+  "origThickInput": "4.0000",
+  "targetThickInput": "4.0000",
+  "targetLayersInput": "1",
+  "feedrateEnable": false,
+  "targetFeedrateInput": "800",
+  "targetZFeedrateInput": "300",
+  "retractEnable": false,
+  "retractHeightInput": "3.0",
+  "tabEnable": true,
+  "tabWidthInput": "5",
+  "tabHeightInput": "3"
+}

@@ -1,0 +1,12 @@
+(inch program: 2 x 2 inch square at 0.125 in deep)
+G21
+G90
+G0 X0 Y0 Z3
+G0 X12.7 Y12.7 F2000
+G1 Z-3.175 F254
+G1 X63.5 Y12.7 F1016
+G1 X63.5 Y63.5
+G1 X12.7 Y63.5
+G1 X12.7 Y12.7
+G0 Z3
+M30
