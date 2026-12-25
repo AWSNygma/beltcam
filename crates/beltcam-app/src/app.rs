@@ -5,7 +5,9 @@ use serde::{Deserialize, Serialize};
 use crate::i18n::{Lang, t};
 use crate::io::FileIo;
 pub use crate::pages::Tab;
-use crate::pages::{self, table::TablePage};
+use crate::pages::{
+    adjust::AdjustPage, cut::CutPage, draw::DrawPage, params::ParamsPage, table::TablePage, vcarve::VCarvePage,
+};
 
 #[derive(Default, Serialize, Deserialize)]
 #[serde(default)]
@@ -14,6 +16,11 @@ pub struct BeltcamApp {
     pub lang: Lang,
     pub dark: bool,
     pub table: TablePage,
+    pub cut: CutPage,
+    pub draw: DrawPage,
+    pub vcarve: VCarvePage,
+    pub adjust: AdjustPage,
+    pub params: ParamsPage,
     #[serde(skip)]
     io: FileIo,
 }
@@ -81,9 +88,21 @@ impl eframe::App for BeltcamApp {
             ui.label(egui::RichText::new(t(lang, "app.unofficial")).weak().small());
         });
 
-        egui::CentralPanel::default().show(ui, |ui| match self.tab {
-            Tab::Table => self.table.ui(ui, lang, &self.io),
-            other => pages::coming_soon(ui, lang, other),
+        egui::CentralPanel::default().show(ui, |ui| {
+            if self.tab == Tab::Table {
+                self.table.ui(ui, lang, &self.io);
+                return;
+            }
+            let ctx = self.table.context();
+            let io = &self.io;
+            match self.tab {
+                Tab::Cut => self.cut.ui(ui, lang, io, &ctx),
+                Tab::Draw => self.draw.ui(ui, lang, io, &ctx),
+                Tab::VCarve => self.vcarve.ui(ui, lang, io, &ctx),
+                Tab::Adjust => self.adjust.ui(ui, lang, io, &ctx),
+                Tab::Params => self.params.ui(ui, lang, io, &ctx),
+                Tab::Table => {}
+            }
         });
     }
 }

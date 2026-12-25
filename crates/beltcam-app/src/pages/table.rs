@@ -24,6 +24,16 @@ pub struct TablePage {
 }
 
 impl TablePage {
+    /// The selected table, for the other pages' working-area checks.
+    pub fn context(&self) -> super::PageContext<'_> {
+        let idx = self.current.min(TABLE_COUNT - 1);
+        super::PageContext {
+            table: &self.config.tables[idx],
+            table_number: idx + 1,
+            limits: beltcam_core::machine::MachineLimits::default(),
+        }
+    }
+
     pub fn ui(&mut self, ui: &mut egui::Ui, lang: Lang, io: &FileIo) {
         for f in io.take("table.cfg") {
             let text = String::from_utf8_lossy(&f.bytes);

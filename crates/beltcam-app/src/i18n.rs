@@ -37,7 +37,11 @@ impl Lang {
 }
 
 /// (key, en, zh, ja)
-const TEXT: &[(&str, &str, &str, &str)] = &[
+/// One translation table: (key, en, zh, ja). Each page keeps its own table in its module.
+pub type Table = &'static [(&'static str, &'static str, &'static str, &'static str)];
+
+/// Shared UI text (top bar, common buttons, table page).
+const TEXT: Table = &[
     ("app.title", "beltcam", "beltcam", "beltcam"),
     (
         "app.unofficial",
@@ -88,8 +92,18 @@ const TEXT: &[(&str, &str, &str, &str)] = &[
     ("diag.none", "No problems found.", "未發現問題。", "問題は見つかりませんでした。"),
 ];
 
+/// All tables searched by [`t`].
+const TABLES: &[Table] = &[
+    TEXT,
+    crate::pages::cut::TEXT,
+    crate::pages::draw::TEXT,
+    crate::pages::vcarve::TEXT,
+    crate::pages::adjust::TEXT,
+    crate::pages::params::TEXT,
+];
+
 pub fn t(lang: Lang, key: &str) -> &str {
-    match TEXT.iter().find(|(k, ..)| *k == key) {
+    match TABLES.iter().flat_map(|t| t.iter()).find(|(k, ..)| *k == key) {
         Some((_, en, zh, ja)) => match lang {
             Lang::En => en,
             Lang::Zh if !zh.is_empty() => zh,
@@ -103,7 +117,7 @@ pub fn t(lang: Lang, key: &str) -> &str {
 /// Every non-ASCII character used in the UI text, for building the bundled CJK font subset.
 #[allow(dead_code)]
 pub fn all_text() -> String {
-    TEXT.iter().flat_map(|(_, en, zh, ja)| [*en, *zh, *ja]).collect()
+    TABLES.iter().flat_map(|t| t.iter()).flat_map(|(_, en, zh, ja)| [*en, *zh, *ja]).collect()
 }
 
 #[cfg(test)]
@@ -111,12 +125,12 @@ mod tests {
     use super::*;
     #[test]
     fn keys_unique_and_complete() {
-        let mut keys: Vec<_> = TEXT.iter().map(|(k, ..)| *k).collect();
+        let mut keys: Vec<_> = TABLES.iter().flat_map(|t| t.iter()).map(|(k, ..)| *k).collect();
         keys.sort();
         let n = keys.len();
         keys.dedup();
         assert_eq!(n, keys.len(), "duplicate i18n key");
-        for (k, en, zh, ja) in TEXT {
+        for (k, en, zh, ja) in TABLES.iter().flat_map(|t| t.iter()) {
             assert!(!en.is_empty() && !zh.is_empty() && !ja.is_empty(), "{k} missing a translation");
         }
         assert_eq!(t(Lang::Ja, "tab.cut"), "切削・切断");

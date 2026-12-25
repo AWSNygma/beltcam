@@ -1,6 +1,13 @@
 //! One module per tool. Each page owns its state and draws itself into the central area.
 
+pub mod adjust;
+pub mod cut;
+pub mod draw;
+pub mod params;
 pub mod table;
+pub mod vcarve;
+
+use beltcam_core::machine::{MachineLimits, Table as MachineTable};
 
 use serde::{Deserialize, Serialize};
 
@@ -35,4 +42,12 @@ impl Tab {
 pub fn coming_soon(ui: &mut egui::Ui, lang: Lang, tab: Tab) {
     ui.heading(t(lang, tab.key()));
     ui.label(t(lang, "common.coming"));
+}
+
+/// Shared settings every page can read: the machine table chosen on the Table page (for the
+/// working-area check) and the machine limits.
+pub struct PageContext<'a> {
+    pub table: &'a MachineTable,
+    pub table_number: usize,
+    pub limits: MachineLimits,
 }
