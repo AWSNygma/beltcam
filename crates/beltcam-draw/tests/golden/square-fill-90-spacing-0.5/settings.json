@@ -1,0 +1,31 @@
+{
+  "threshold": 128,
+  "noise": 10,
+  "smooth": 3,
+  "segment": 1,
+  "singleLine": false,
+  "singleLineWidth": 12,
+  "fill": true,
+  "angle": 90,
+  "spacing": 0.5,
+  "grayscale": false,
+  "minS": 0,
+  "maxS": 255,
+  "pen": 0,
+  "width": 100,
+  "feed": 1500,
+  "canvas": [
+    200,
+    100
+  ],
+  "stats": "Size: 50.0 x 25.0 mm\nContours: 1\nFill Lines: 100",
+  "contours": 1,
+  "fillLines": 100,
+  "selected": [
+    0
+  ],
+  "file": "square.png",
+  "format": "gcode",
+  "toggleAt": [],
+  "downloadName": "square_F.gcode"
+}

@@ -1,0 +1,31 @@
+{
+  "threshold": 128,
+  "noise": 10,
+  "smooth": 0,
+  "segment": 1,
+  "singleLine": false,
+  "singleLineWidth": 12,
+  "fill": false,
+  "angle": 0,
+  "spacing": 1,
+  "grayscale": false,
+  "minS": 0,
+  "maxS": 255,
+  "pen": 0,
+  "width": 100,
+  "feed": 1500,
+  "canvas": [
+    200,
+    200
+  ],
+  "stats": "Size: 59.8 x 59.8 mm\nContours: 1\nFill Lines: 0",
+  "contours": 1,
+  "fillLines": 0,
+  "selected": [
+    0
+  ],
+  "file": "circle.png",
+  "format": "gcode",
+  "toggleAt": [],
+  "downloadName": "circle_O.gcode"
+}

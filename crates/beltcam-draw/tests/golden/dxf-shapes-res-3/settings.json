@@ -1,0 +1,39 @@
+{
+  "threshold": 128,
+  "noise": 10,
+  "smooth": 3,
+  "segment": 3,
+  "singleLine": false,
+  "singleLineWidth": 12,
+  "fill": false,
+  "angle": 0,
+  "spacing": 1,
+  "grayscale": false,
+  "minS": 0,
+  "maxS": 255,
+  "pen": 0,
+  "width": 100,
+  "feed": 1500,
+  "canvas": [
+    1000,
+    500
+  ],
+  "stats": "Size: 100.0 x 50.0 mm\nContours: 9\nFill Lines: 0",
+  "contours": 9,
+  "fillLines": 0,
+  "selected": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8
+  ],
+  "file": "shapes.dxf",
+  "format": "gcode",
+  "toggleAt": [],
+  "downloadName": "shapes_O.gcode"
+}

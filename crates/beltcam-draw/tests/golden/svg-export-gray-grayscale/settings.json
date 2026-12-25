@@ -1,0 +1,32 @@
+{
+  "threshold": 200,
+  "noise": 10,
+  "smooth": 3,
+  "segment": 1,
+  "singleLine": false,
+  "singleLineWidth": 12,
+  "fill": true,
+  "angle": 0,
+  "spacing": 1,
+  "grayscale": true,
+  "minS": 10,
+  "maxS": 200,
+  "pen": 0,
+  "width": 100,
+  "feed": 1500,
+  "canvas": [
+    200,
+    100
+  ],
+  "stats": "Size: 80.1 x 25.3 mm\nContours: 2\nFill Lines: 50",
+  "contours": 2,
+  "fillLines": 50,
+  "selected": [
+    0,
+    1
+  ],
+  "file": "gray.png",
+  "format": "svg",
+  "toggleAt": [],
+  "downloadName": "gray_F.svg"
+}

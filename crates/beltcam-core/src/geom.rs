@@ -468,6 +468,15 @@ impl Transform {
     pub fn determinant(&self) -> f64 {
         self.a * self.d - self.b * self.c
     }
+    /// The inverse transform, or None when this one collapses the plane (determinant ≈ 0).
+    pub fn inverse(&self) -> Option<Transform> {
+        let det = self.determinant();
+        if !det.is_finite() || det.abs() < 1e-12 {
+            return None;
+        }
+        let (a, b, c, d) = (self.d / det, -self.b / det, -self.c / det, self.a / det);
+        Some(Transform { a, b, c, d, e: -(a * self.e + c * self.f), f: -(b * self.e + d * self.f) })
+    }
 }
 
 #[cfg(test)]
@@ -519,6 +528,9 @@ mod tests {
         let p = t.apply(Point::new(1., 0.));
         assert!(p.approx_eq(Point::new(0., 6.), 1e-12));
         assert!(Transform::scale(1., -1.).determinant() < 0.);
+        let inv = t.inverse().unwrap();
+        assert!(inv.apply(t.apply(Point::new(3., -7.))).approx_eq(Point::new(3., -7.), 1e-12));
+        assert!(Transform::scale(0., 1.).inverse().is_none());
     }
 
     #[test]

@@ -1,0 +1,40 @@
+{
+  "threshold": 128,
+  "noise": 10,
+  "smooth": 3,
+  "segment": 1,
+  "singleLine": false,
+  "singleLineWidth": 12,
+  "fill": false,
+  "angle": 0,
+  "spacing": 1,
+  "grayscale": false,
+  "minS": 0,
+  "maxS": 255,
+  "pen": 0,
+  "width": 100,
+  "feed": 1500,
+  "canvas": [
+    1000,
+    600
+  ],
+  "stats": "Size: 100.0 x 60.0 mm\nContours: 10\nFill Lines: 0",
+  "contours": 10,
+  "fillLines": 0,
+  "selected": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9
+  ],
+  "file": "shapes.svg",
+  "format": "gcode",
+  "toggleAt": [],
+  "downloadName": "shapes_O.gcode"
+}

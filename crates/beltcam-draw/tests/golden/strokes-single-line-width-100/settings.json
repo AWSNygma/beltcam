@@ -1,0 +1,31 @@
+{
+  "threshold": 128,
+  "noise": 10,
+  "smooth": 3,
+  "segment": 1,
+  "singleLine": true,
+  "singleLineWidth": 100,
+  "fill": false,
+  "angle": 0,
+  "spacing": 1,
+  "grayscale": false,
+  "minS": 0,
+  "maxS": 255,
+  "pen": 0,
+  "width": 100,
+  "feed": 1500,
+  "canvas": [
+    300,
+    200
+  ],
+  "stats": "Size: 78.3 x 0.0 mm\nContours: 1\nFill Lines: 0",
+  "contours": 1,
+  "fillLines": 0,
+  "selected": [
+    0
+  ],
+  "file": "strokes.png",
+  "format": "gcode",
+  "toggleAt": [],
+  "downloadName": "strokes_SL.gcode"
+}

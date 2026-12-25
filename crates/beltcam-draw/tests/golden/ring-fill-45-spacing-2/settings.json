@@ -1,0 +1,32 @@
+{
+  "threshold": 128,
+  "noise": 10,
+  "smooth": 3,
+  "segment": 1,
+  "singleLine": false,
+  "singleLineWidth": 12,
+  "fill": true,
+  "angle": 45,
+  "spacing": 2,
+  "grayscale": false,
+  "minS": 0,
+  "maxS": 255,
+  "pen": 0,
+  "width": 100,
+  "feed": 1500,
+  "canvas": [
+    200,
+    200
+  ],
+  "stats": "Size: 60.0 x 60.0 mm\nContours: 2\nFill Lines: 56",
+  "contours": 2,
+  "fillLines": 56,
+  "selected": [
+    0,
+    1
+  ],
+  "file": "ring.png",
+  "format": "gcode",
+  "toggleAt": [],
+  "downloadName": "ring_F.gcode"
+}
