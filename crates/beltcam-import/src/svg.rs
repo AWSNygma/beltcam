@@ -27,6 +27,8 @@ use crate::error::ImportError;
 use crate::util::{Dropped, MAX_POINTS, finish_path, warn_if_empty};
 
 const SVG_NS: &str = "http://www.w3.org/2000/svg";
+/// Largest coordinate (mm) a path may have; 10 km, far beyond any table.
+const MAX_EXTENT_MM: f64 = 1.0e7;
 const INKSCAPE_NS: &str = "http://www.inkscape.org/namespaces/inkscape";
 /// Millimetres per CSS pixel (96 px per inch).
 const PX_TO_MM: f64 = 25.4 / 96.0;
@@ -63,6 +65,12 @@ pub fn import(bytes: &[u8], opts: &SvgOptions) -> Result<Drawing, ImportError> {
         return Err(ImportError::Svg(format!("the document is <{}>, not <svg>", root.tag_name().name())));
     }
 
+    // usvg hangs or tries to allocate terabytes on some absurd values (an arc with a 1e30
+    // radius, found by the robustness test). No real drawing has numbers this large, so the
+    // file is refused before usvg sees it.
+    if let Some(v) = huge_number(&doc) {
+        return Err(ImportError::Svg(format!("the file contains a number too large to be a drawing ({v})")));
+    }
     let info = scan(&doc, text);
     let mut diags = Diagnostics::new();
     let source_units = declared_units(&root, &mut diags);
@@ -132,6 +140,45 @@ pub fn import(bytes: &[u8], opts: &SvgOptions) -> Result<Drawing, ImportError> {
     let mut d = Drawing { paths: w.out, source_units, diagnostics: diags };
     warn_if_empty(&mut d);
     Ok(d)
+}
+
+/// Largest absolute number accepted in any attribute (user units).
+const MAX_NUMBER: f64 = 1.0e12;
+
+/// The first number in any attribute whose magnitude exceeds [`MAX_NUMBER`] (or is inf).
+fn huge_number(doc: &roxmltree::Document<'_>) -> Option<String> {
+    for node in doc.descendants().filter(|n| n.is_element()) {
+        for a in node.attributes() {
+            for token in number_tokens(a.value()) {
+                if let Ok(v) = token.parse::<f64>()
+                    && !(v.abs() <= MAX_NUMBER)
+                {
+                    return Some(token.to_string());
+                }
+            }
+        }
+    }
+    None
+}
+
+/// Number-like runs in an attribute value (`-1.5e30` in `M0 0 A-1.5e30 1 ...`).
+fn number_tokens(s: &str) -> impl Iterator<Item = &str> {
+    s.split(|c: char| !(c.is_ascii_digit() || matches!(c, '.' | 'e' | 'E' | '+' | '-')))
+        .flat_map(|run| {
+            // "10-5" is two numbers in path data; split before a sign that does not follow an exponent.
+            let mut parts = Vec::new();
+            let mut start = 0;
+            let b = run.as_bytes();
+            for i in 1..b.len() {
+                if matches!(b[i], b'-' | b'+') && !matches!(b[i - 1], b'e' | b'E') {
+                    parts.push(&run[start..i]);
+                    start = i;
+                }
+            }
+            parts.push(&run[start..]);
+            parts
+        })
+        .filter(|t| t.bytes().any(|c| c.is_ascii_digit()))
 }
 
 fn parse_xml(text: &str) -> Result<roxmltree::Document<'_>, ImportError> {
@@ -399,6 +446,16 @@ impl Walker<'_> {
             }
         }
         bez.apply_affine(to_mm);
+        // Flattening at the curve tolerance makes a number of points that grows with the
+        // curve's size, so absurd coordinates (e.g. `scale(1e30)`) would exhaust memory.
+        // Nothing beyond MAX_EXTENT_MM can be cut on a table, so such paths are skipped and
+        // counted with the non-finite ones.
+        let bb = kurbo::Shape::bounding_box(&bez);
+        let in_range = [bb.x0, bb.y0, bb.x1, bb.y1].iter().all(|v| v.is_finite() && v.abs() <= MAX_EXTENT_MM);
+        if !bez.elements().is_empty() && !in_range {
+            self.not_finite += 1;
+            return;
+        }
         let color = paint_color(p.stroke().map(|s| s.paint())).or_else(|| paint_color(p.fill().map(|f| f.paint())));
 
         let mut subpaths: Vec<(Vec<Point>, bool)> = Vec::new();
@@ -596,5 +653,24 @@ mod tests {
         for p in &fine.paths[0].path.points {
             assert_relative_eq!(p.distance(Point::new(100., 100.)), 90.0, epsilon = 0.035);
         }
+    }
+
+    #[test]
+    fn absurd_scale_is_skipped_not_flattened() {
+        // Found by the robustness test on Windows: this asked for a 5 TB allocation.
+        let svg = r#"<svg xmlns="http://www.w3.org/2000/svg" width="100mm" viewBox="0 0 100 100">
+            <g transform="rotate(45) scale(1e30)"><circle cx="1" cy="1" r="5"/></g>
+            <path d="M1e30 1e30 A1e30 1 0 1 1 -1e30 0"/>
+            <rect x="10" y="10" width="20" height="20"/></svg>"#;
+        let e = import(svg.as_bytes(), &SvgOptions::default()).unwrap_err();
+        assert!(e.to_string().contains("too large"), "{e}");
+        // Large but finite drawings within range still import; a 10 km path is skipped.
+        let svg = r#"<svg xmlns="http://www.w3.org/2000/svg" width="100mm" viewBox="0 0 100 100">
+            <g transform="scale(1e8)"><rect x="0" y="0" width="5" height="5"/></g>
+            <rect x="10" y="10" width="20" height="20"/></svg>"#;
+        let d = import(svg.as_bytes(), &SvgOptions::default()).unwrap();
+        assert_eq!(d.paths.len(), 1, "only the in-range rectangle is kept");
+        assert_eq!(d.diagnostics.with_code("import.svg.bad_number").count(), 1);
+        assert_eq!(number_tokens("M0 0 L10-5e3 1e-2,7").collect::<Vec<_>>(), ["0", "0", "10", "-5e3", "1e-2", "7"]);
     }
 }
