@@ -8,6 +8,7 @@ license.workspace = true
 repository.workspace = true
 
 [dependencies]
+libm.workspace = true
 beltcam-core.workspace = true
 spade.workspace = true
 rstar.workspace = true

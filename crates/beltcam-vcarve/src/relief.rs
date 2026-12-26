@@ -240,7 +240,10 @@ pub fn plan_relief(img: &GrayImage, job: &ReliefJob) -> Result<Plan, VCarveError
         }
     } else {
         let rad = (angle * std::f64::consts::PI) / 180.0;
-        let (cos_a, sin_a) = (rad.cos(), rad.sin());
+        // libm instead of f64::cos/sin: the platform maths libraries differ in the last bit,
+        // which moved samples across pixel boundaries on Windows. libm is the same everywhere,
+        // so the same job gives the same G-code on every platform and in the browser.
+        let (cos_a, sin_a) = (libm::cos(rad), libm::sin(rad));
         let diag = (mm_w * mm_w + mm_h * mm_h).sqrt();
         let steps = (diag * 2.0 / stepover).ceil();
         let sample_steps = (diag / res).ceil() as u64;
