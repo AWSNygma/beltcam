@@ -40,14 +40,23 @@ impl FileIo {
         });
     }
 
-    /// Shows a save dialog (desktop) or a download prompt (browser).
+    /// Shows a save dialog (desktop) or downloads the file straight away (browser).
     pub fn save(&self, file_name: &str, bytes: Vec<u8>) {
-        let dialog = rfd::AsyncFileDialog::new().set_file_name(file_name);
-        spawn(async move {
-            if let Some(handle) = dialog.save_file().await {
-                let _ = handle.write(&bytes).await;
+        #[cfg(target_arch = "wasm32")]
+        {
+            if let Err(e) = download(file_name, &bytes) {
+                web_sys::console::error_1(&e);
             }
-        });
+        }
+        #[cfg(not(target_arch = "wasm32"))]
+        {
+            let dialog = rfd::AsyncFileDialog::new().set_file_name(file_name);
+            spawn(async move {
+                if let Some(handle) = dialog.save_file().await {
+                    let _ = handle.write(&bytes).await;
+                }
+            });
+        }
     }
 
     /// Takes the files opened for `purpose` since the last call.
@@ -67,4 +76,23 @@ fn spawn(fut: impl std::future::Future<Output = ()> + Send + 'static) {
 #[cfg(target_arch = "wasm32")]
 fn spawn(fut: impl std::future::Future<Output = ()> + 'static) {
     wasm_bindgen_futures::spawn_local(fut);
+}
+
+/// Browser download: a Blob behind a temporary `<a download>` link that is clicked at once.
+#[cfg(target_arch = "wasm32")]
+fn download(file_name: &str, bytes: &[u8]) -> Result<(), wasm_bindgen::JsValue> {
+    use wasm_bindgen::JsCast as _;
+    let array = js_sys::Uint8Array::from(bytes);
+    let parts = js_sys::Array::of1(&array);
+    let options = web_sys::BlobPropertyBag::new();
+    options.set_type("application/octet-stream");
+    let blob = web_sys::Blob::new_with_u8_array_sequence_and_options(&parts, &options)?;
+    let url = web_sys::Url::create_object_url_with_blob(&blob)?;
+    let document = web_sys::window().and_then(|w| w.document()).ok_or("no document")?;
+    let a: web_sys::HtmlAnchorElement = document.create_element("a")?.dyn_into()?;
+    a.set_href(&url);
+    a.set_download(file_name);
+    a.click();
+    web_sys::Url::revoke_object_url(&url)?;
+    Ok(())
 }

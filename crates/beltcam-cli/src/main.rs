@@ -1,124 +1,82 @@
 //! `beltcam` command-line tool.
 //!
-//! Exit codes: 0 = OK, 1 = the input has errors (diagnostics printed), 2 = bad arguments or
-//! unreadable files.
+//! Exit codes: 0 = OK, 1 = the input or the result has errors (diagnostics printed; no file
+//! is written unless `--force`), 2 = bad arguments, unreadable files or an unusable settings
+//! file.
 
-use std::path::{Path, PathBuf};
+mod adjust;
+mod check;
+mod common;
+mod cut;
+mod draw;
+mod params;
+mod table;
+mod vcarve;
+
 use std::process::ExitCode;
 
-use beltcam_core::Diagnostics;
-use beltcam_core::machine::{TABLE_COUNT, TableConfig};
-use clap::{Parser, Subcommand};
+use clap::{CommandFactory, FromArgMatches, Parser, Subcommand};
 
 #[derive(Parser)]
 #[command(name = "beltcam", version, about = "G-code for the Cubiio GORDIX (unofficial)")]
 struct Cli {
     #[command(subcommand)]
     command: Command,
-    /// Print diagnostics as JSON instead of text.
+    /// Print the result (summary and diagnostics) as JSON.
     #[arg(long, global = true)]
     json: bool,
 }
 
 #[derive(Subcommand)]
 enum Command {
+    /// Check a G-code file: size, depth, time and problems.
+    Check(check::CheckArgs),
+    /// Router and laser cutting of DXF, SVG or bitmap outlines (Cut Converter).
+    Cut(Box<cut::CutArgs>),
+    /// Pen and laser drawing of a bitmap, SVG or DXF (Draw Converter).
+    Draw(Box<draw::DrawArgs>),
+    /// V-carve outlines, or carve a grayscale relief of a bitmap (V-Carve & Relief).
+    Vcarve(Box<vcarve::VCarveArgs>),
+    /// Scale, move, rotate, re-layer, re-feed and add tabs to G-code (G-code Adjuster).
+    Adjust(Box<adjust::AdjustArgs>),
+    /// Router feeds and speeds, and the laser parameter table (Parameters Guide).
+    Params {
+        #[command(subcommand)]
+        action: params::ParamsAction,
+    },
     /// Work with table.cfg (the machine's anchor-post measurements).
     Table {
         #[command(subcommand)]
-        action: TableAction,
+        action: table::TableAction,
     },
 }
 
-#[derive(Subcommand)]
-enum TableAction {
-    /// Check a table.cfg and print each table's working area.
-    Check {
-        /// Path to table.cfg
-        file: PathBuf,
-    },
-    /// Write GORDIX Studio's default table.cfg.
-    Defaults {
-        /// Where to write it (prints to stdout when omitted).
-        #[arg(short, long)]
-        output: Option<PathBuf>,
-    },
+/// Lets values like `--rotate -90` or `--offset-x -10` parse as numbers instead of flags, on
+/// every subcommand at every level.
+fn allow_negative_numbers(cmd: clap::Command) -> clap::Command {
+    cmd.allow_negative_numbers(true).mut_subcommands(allow_negative_numbers)
 }
 
 fn main() -> ExitCode {
-    let cli = Cli::parse();
-    match run(&cli) {
+    let cli = match Cli::from_arg_matches(&allow_negative_numbers(Cli::command()).get_matches()) {
+        Ok(cli) => cli,
+        Err(e) => e.exit(),
+    };
+    let ctx = common::Ctx { json: cli.json };
+    let result = match &cli.command {
+        Command::Check(a) => check::run(&ctx, a),
+        Command::Cut(a) => cut::run(&ctx, a),
+        Command::Draw(a) => draw::run(&ctx, a),
+        Command::Vcarve(a) => vcarve::run(&ctx, a),
+        Command::Adjust(a) => adjust::run(&ctx, a),
+        Command::Params { action } => params::run(&ctx, action),
+        Command::Table { action } => table::run(&ctx, action),
+    };
+    match result {
         Ok(code) => code,
         Err(msg) => {
             eprintln!("beltcam: {msg}");
             ExitCode::from(2)
         }
     }
-}
-
-fn run(cli: &Cli) -> Result<ExitCode, String> {
-    match &cli.command {
-        Command::Table { action: TableAction::Check { file } } => {
-            let text = read_text(file)?;
-            let (cfg, mut diags) = TableConfig::parse(&text);
-            for (i, t) in cfg.tables.iter().enumerate() {
-                for mut d in t.validate() {
-                    d.message = format!("TABLE{}: {}", i + 1, d.message);
-                    diags.push(d);
-                }
-            }
-            if !cli.json {
-                for i in 1..=TABLE_COUNT {
-                    let Some(t) = cfg.table(i) else { continue };
-                    let a = t.work_area();
-                    println!(
-                        "TABLE{i}: N {} S {} W {} E {} D {}  scale X {:.4} Y {:.4}  working area {:.0} x {:.0} mm (X ±{:.0}, Y ±{:.0})",
-                        t.n,
-                        t.s,
-                        t.w,
-                        t.e,
-                        t.d,
-                        t.scale_x,
-                        t.scale_y,
-                        a.width(),
-                        a.height(),
-                        a.max.x,
-                        a.max.y
-                    );
-                }
-            }
-            Ok(report(&diags, cli.json))
-        }
-        Command::Table { action: TableAction::Defaults { output } } => {
-            let text = TableConfig::default().to_cfg();
-            write_or_print(output.as_deref(), text.as_bytes())?;
-            Ok(ExitCode::SUCCESS)
-        }
-    }
-}
-
-fn read_text(path: &Path) -> Result<String, String> {
-    let bytes = std::fs::read(path).map_err(|e| format!("cannot read {}: {e}", path.display()))?;
-    Ok(String::from_utf8_lossy(&bytes).into_owned())
-}
-
-fn write_or_print(path: Option<&Path>, bytes: &[u8]) -> Result<(), String> {
-    match path {
-        Some(p) => std::fs::write(p, bytes).map_err(|e| format!("cannot write {}: {e}", p.display())),
-        None => {
-            use std::io::Write;
-            std::io::stdout().write_all(bytes).map_err(|e| e.to_string())
-        }
-    }
-}
-
-/// Prints diagnostics and returns exit code 1 if any is an error.
-fn report(diags: &Diagnostics, json: bool) -> ExitCode {
-    if json {
-        println!("{}", serde_json::to_string_pretty(diags).unwrap_or_else(|_| "[]".into()));
-    } else {
-        for d in diags.iter() {
-            eprintln!("{d}");
-        }
-    }
-    if diags.has_errors() { ExitCode::from(1) } else { ExitCode::SUCCESS }
 }

@@ -42,10 +42,13 @@ struct State {
     tool_on: bool,
 }
 
-/// Lines split on `\n`, with a trailing `\r` removed. An empty text has no lines.
+/// Lines split on `\n`, with a trailing `\r` removed. An empty text has no lines, and a
+/// final line ending does not start an extra empty line (so "G0\n" is one line, as editors
+/// and `wc -l` count it).
 pub(crate) fn lines(text: &str) -> impl Iterator<Item = &str> {
+    let body = text.strip_suffix('\n').unwrap_or(text);
     let n = if text.is_empty() { 0 } else { usize::MAX };
-    text.split('\n').take(n).map(|l| l.strip_suffix('\r').unwrap_or(l))
+    body.split('\n').take(n).map(|l| l.strip_suffix('\r').unwrap_or(l))
 }
 
 /// Name of a G or M code: `G1`, `G90.1`, `M3`.
