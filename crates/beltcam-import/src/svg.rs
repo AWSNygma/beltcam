@@ -151,7 +151,7 @@ fn huge_number(doc: &roxmltree::Document<'_>) -> Option<String> {
         for a in node.attributes() {
             for token in number_tokens(a.value()) {
                 if let Ok(v) = token.parse::<f64>()
-                    && !(v.abs() <= MAX_NUMBER)
+                    && (v.is_nan() || v.abs() > MAX_NUMBER)
                 {
                     return Some(token.to_string());
                 }
