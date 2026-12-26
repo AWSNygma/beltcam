@@ -169,7 +169,7 @@ impl Emitter<'_> {
                 !(is_g(w, folded_g)
                     || is_g(w, |c| matches!(c, 0 | 10 | 20 | 30))
                     || w.letter == b'F'
-                    || (g92 && matches!(w.letter, b'X' | b'Y' | b'Z')))
+                    || (g92 && matches!(w.letter, b'X'..=b'Z')))
             })
             .copied()
             .collect();
